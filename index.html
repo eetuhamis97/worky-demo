@@ -119,6 +119,11 @@
       filter: brightness(1.04);
     }
 
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
     .chip {
       font-size: 11px;
       text-transform: uppercase;
@@ -199,7 +204,7 @@
       background: var(--accent);
     }
 
-    /* "Ikkuna" – nuoren paneeli */
+    /* "Ikkuna" – nuoren paneeli (esikatselu) */
     .hero-window-wrapper {
       position: relative;
     }
@@ -417,7 +422,7 @@
       cursor: pointer;
     }
 
-    /* Nuoren ”ikkunan takainen” näkymä */
+    /* Nuoren “ikkunan takainen” näkymä */
     #youth-portal {
       margin-top: 32px;
       display: none; /* Näytetään JS:llä */
@@ -568,11 +573,6 @@
       margin-top: 8px;
     }
 
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 12px;
-    }
-
     .btn-danger {
       border-color: rgba(239, 68, 68, 0.9);
       color: #fecaca;
@@ -683,6 +683,82 @@
       font-size: 18px;
     }
 
+    /* Yrittäjäsivu – animaatiomainen virta */
+    #business-page {
+      display: none; /* Näkyy kun valitaan Tietoa yrityksille */
+      margin-top: 16px;
+    }
+
+    .steps-timeline {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    .step-card {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 10px 12px 10px 46px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.15), transparent 55%),
+                  rgba(15, 23, 42, 0.98);
+      font-size: 13px;
+      overflow: hidden;
+      animation: stepIn 0.35s ease-out forwards;
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .step-card:nth-child(1) { animation-delay: 0.02s; }
+    .step-card:nth-child(2) { animation-delay: 0.06s; }
+    .step-card:nth-child(3) { animation-delay: 0.10s; }
+    .step-card:nth-child(4) { animation-delay: 0.14s; }
+    .step-card:nth-child(5) { animation-delay: 0.18s; }
+    .step-card:nth-child(6) { animation-delay: 0.22s; }
+    .step-card:nth-child(7) { animation-delay: 0.26s; }
+    .step-card:nth-child(8) { animation-delay: 0.30s; }
+
+    @keyframes stepIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-number {
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #e0e7ff;
+      background: radial-gradient(circle at top, rgba(129, 140, 248, 0.8), rgba(15, 23, 42, 1));
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25);
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .step-text {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
     /* Responsiivisuus */
     @media (max-width: 860px) {
       .hero {
@@ -719,24 +795,26 @@
         <div class="logo-mark">W</div>
         <div>
           <div class="logo-text-main">WORKY</div>
-          <div class="logo-text-sub">Nuorten rekrytointi &amp; työn polut</div>
+          <div class="logo-text-sub">Nuorten rekrytointi – kuin nuorten LinkedIn</div>
         </div>
       </div>
       <div class="nav-buttons">
-        <button class="btn btn-ghost" id="scrollAboutBtn">Tietoa yrityksille</button>
+        <button class="btn btn-ghost" id="homeBtn">Etusivu</button>
+        <button class="btn btn-ghost" id="businessBtn">Tietoa yrityksille</button>
         <button class="btn btn-primary" id="openYouthPortalTopBtn">
           Olen nuori – liity mukaan
         </button>
       </div>
     </header>
 
-    <!-- Yritysesite / hero -->
+    <!-- Etusivu -->
     <main id="landing">
+      <!-- Yritysesite / hero -->
       <section class="hero">
         <div>
           <div class="chip">
             <span class="chip-dot"></span>
-            Nuoret, yritykset &amp; kunnat
+            Nuoret ja yritykset
           </div>
           <h1 class="hero-left-title">
             Kirkas tulevaisuus löytyy
@@ -746,14 +824,14 @@
             WORKY on nuorille suunnattu rekrytointialusta, joka kokoaa yhteen
             osaamisen, opiskelun ja työelämän ensimmäiset askeleet. Nuorelle
             yksi turvallinen palvelu – yritykselle suora väylä motivoituneisiin
-            tekijöihin.
+            tekijöihin. Aivan kuin nuorten LinkedIn.
           </p>
 
           <div class="hero-actions">
             <button class="btn btn-primary" id="openYouthPortalBtn">
               Olen nuori – räätälöi profiili
             </button>
-            <button class="btn btn-ghost" id="scrollAboutBtn2">
+            <button class="btn btn-ghost" id="businessBtnHero">
               Olen yritys – etsi tekijöitä
             </button>
           </div>
@@ -764,7 +842,7 @@
               Yksi alusta: CV, työpaikat, sopimukset
             </span>
             <span>
-              ✔ Ikäsuodatus &amp; turvallinen työllistäminen
+              ✔ Ikäsuodatus ja turvallinen työllistäminen
             </span>
           </div>
         </div>
@@ -817,7 +895,7 @@
                     <li>Ilta-työ: varastotyö osa-aikaisesti</li>
                   </ul>
                   <div class="mini-meta-row" style="margin-top: 8px;">
-                    <span>Suodatettu iän &amp; sijainnin mukaan</span>
+                    <span>Suodatettu iän ja sijainnin mukaan</span>
                     <span>3 sopivaa juuri nyt</span>
                   </div>
                 </div>
@@ -837,7 +915,7 @@
         </div>
       </section>
 
-      <!-- Lyhyt yritysesite / miten toimii -->
+      <!-- Lyhyt yritysesite / miten toimii – näkyy etusivulla -->
       <section id="about" style="margin-top: 24px;">
         <div class="panel-card" style="background: rgba(15,23,42,0.92);">
           <div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between;">
@@ -845,13 +923,14 @@
               <h2 style="margin:0 0 6px; font-size:18px;">Miten WORKY toimii?</h2>
               <p style="margin:0 0 12px; font-size:13px; color:var(--text-muted); max-width:480px;">
                 Alusta ohjaa nuorta ensimmäisistä hakemuksista aina työtodistuksiin asti – ja
-                yritystä helppoon, lainmukaiseen työllistämiseen.
+                yritystä helppoon, lainmukaiseen työllistämiseen. Tarkempi polku löytyy
+                <strong>”Tietoa yrityksille”</strong> -sivulta.
               </p>
               <ol style="margin:0; padding-left:18px; font-size:13px; color:var(--text-muted); display:grid; gap:3px;">
-                <li>Nuori kirjautuu alustalle ja täyttää perustiedot &amp; CV:n.</li>
-                <li>Alusta ehdottaa sopivia työpaikkoja iän, sijainnin ja kiinnostusten pohjalta.</li>
-                <li>Yritys jättää ilmoituksen ja löytää nuoret suoraan WORKY:n kautta.</li>
-                <li>Sopimukset ja työtodistukset tallentuvat nuoren omaan “pankkiin”.</li>
+                <li>Nuori täyttää profiilin, CV:n ja osaamisen.</li>
+                <li>Yritykset jättävät ilmoituksia nuorille sopivista töistä.</li>
+                <li>Alusta yhdistää nuoret, yritykset, kunnat ja oppilaitokset.</li>
+                <li>Sopimukset ja todistukset tallentuvat nuoren omaan pankkiin.</li>
               </ol>
             </div>
             <div style="flex:1 1 220px; min-width: 220px;">
@@ -860,7 +939,7 @@
               </div>
               <div style="display:grid; gap:8px; font-size:12px;">
                 <div class="badge-soft">
-                  ✔ Yhteinen alusta kunnalle, yrityksille &amp; oppilaitoksille
+                  ✔ Yhteinen alusta yrityksille, kunnille ja oppilaitoksille
                 </div>
                 <div class="badge-soft">
                   ✔ Selkeä polku: CV → hakemus → työsopimus → todistus
@@ -875,7 +954,7 @@
       </section>
     </main>
 
-    <!-- Nuoren räätälöinti / “ikkunan takana” -->
+    <!-- Nuorten räätälöinti / “ikkunan takana” – laajennettu -->
     <section id="youth-portal">
       <div class="panel-card">
         <div class="panel-header">
@@ -911,10 +990,19 @@
           </button>
         </div>
 
-        <!-- Profiili -->
+        <!-- Profiili – laajennettu -->
         <div class="tab-content active" id="tab-profile">
           <div class="grid-two">
             <div>
+              <div class="field-group">
+                <div class="field-label">Profiilikuva</div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div class="mini-avatar"></div>
+                  <div class="helper-text" style="margin-top:0;">
+                    Tähän voidaan myöhemmin lisätä oikea kuva tai avatar. Nyt tämä on vain esimerkki.
+                  </div>
+                </div>
+              </div>
               <div class="field-group">
                 <div class="field-label">Nimi</div>
                 <input type="text" id="profileName" placeholder="Etunimi ja sukunimi" />
@@ -933,6 +1021,26 @@
                 <div class="field-label">Paikkakunta</div>
                 <input type="text" id="profileLocation" placeholder="Esim. Oulu, Tampere..." />
               </div>
+
+              <div class="field-group">
+                <div class="field-label">Kiinnostava ala</div>
+                <select id="profileField">
+                  <option value="">Valitse ala</option>
+                  <option value="kaupan ala">Kaupan ala</option>
+                  <option value="ravintola ja keittiö">Ravintola ja keittiö</option>
+                  <option value="logistiikka ja varasto">Logistiikka ja varasto</option>
+                  <option value="siivous ja kiinteistöala">Siivous ja kiinteistöala</option>
+                  <option value="it ja koodaus">IT ja koodaus</option>
+                  <option value="media ja some">Media ja sosiaalinen media</option>
+                  <option value="hoiva ja lapset">Hoiva &amp; lapset</option>
+                  <option value="rakennus ja tekniikka">Rakennus ja tekniikka</option>
+                  <option value="muu">Muu / vielä avoin</option>
+                </select>
+                <div class="helper-text">
+                  Voit valita alasta sen, mikä tuntuu lähimmältä. Tätä voidaan käyttää suosituksissa.
+                </div>
+              </div>
+
               <div class="field-group">
                 <div class="field-label">Kiinnostuksen kohteet</div>
                 <textarea id="profileInterests" placeholder="Esim. asiakaspalvelu, IT, liikunta, kaupan ala..."></textarea>
@@ -941,6 +1049,7 @@
                 </div>
               </div>
             </div>
+
             <div>
               <div class="field-group">
                 <div class="field-label">Lyhyt kuvaus itsestäsi <span>Vinkit</span></div>
@@ -954,6 +1063,102 @@
                 <div class="field-label">Osaaminen &amp; vahvuudet</div>
                 <textarea id="profileSkills" placeholder="Esim. sosiaalinen, tarkka, hyvä englannissa, perus IT-taidot, kassatyön opettelu kiinnostaa..."></textarea>
               </div>
+
+              <div class="field-group">
+                <div class="field-label">Ajokortti</div>
+                <input type="text" id="profileLicense" placeholder="Esim. B, AM, ei vielä, tulossa..." />
+                <div class="helper-text">
+                  Voit mainita myös jos ajokortti on pian tulossa.
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">Ajoneuvo</div>
+                <input type="text" id="profileVehicle" placeholder="Esim. auto, pakettiauto, mopo, polkupyörä, ei omaa..." />
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">Turvallisuuskortit</div>
+                <textarea id="profileSafetyCards" placeholder="Esim. hygieniapassi, työturvallisuuskortti, hätäensiapu, EA1, tulityökortti..."></textarea>
+                <div class="helper-text">
+                  Listaa tähän kaikki kortit ja pätevyydet, joista voi olla hyötyä työnantajalle.
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">Kielitaito</div>
+                <div class="helper-text" style="margin-bottom:4px;">
+                  Valitse kieli ja taso. Voit täyttää yhden tai useamman rivin.
+                </div>
+                <div class="field-group" style="margin-bottom:6px;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <select id="profileLang1Name" style="flex:1 1 120px; min-width:120px;">
+                      <option value="">Kieli 1</option>
+                      <option value="suomi">Suomi</option>
+                      <option value="englanti">Englanti</option>
+                      <option value="ruotsi">Ruotsi</option>
+                      <option value="saksa">Saksa</option>
+                      <option value="muu">Muu</option>
+                    </select>
+                    <select id="profileLang1Level" style="flex:1 1 140px; min-width:140px;">
+                      <option value="">Taso</option>
+                      <option value="äidinkieli">Äidinkieli</option>
+                      <option value="sujuva">Sujuva</option>
+                      <option value="hyvä">Hyvä</option>
+                      <option value="perusteet">Perusteet</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-group" style="margin-bottom:6px;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <select id="profileLang2Name" style="flex:1 1 120px; min-width:120px;">
+                      <option value="">Kieli 2</option>
+                      <option value="suomi">Suomi</option>
+                      <option value="englanti">Englanti</option>
+                      <option value="ruotsi">Ruotsi</option>
+                      <option value="saksa">Saksa</option>
+                      <option value="muu">Muu</option>
+                    </select>
+                    <select id="profileLang2Level" style="flex:1 1 140px; min-width:140px;">
+                      <option value="">Taso</option>
+                      <option value="äidinkieli">Äidinkieli</option>
+                      <option value="sujuva">Sujuva</option>
+                      <option value="hyvä">Hyvä</option>
+                      <option value="perusteet">Perusteet</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <select id="profileLang3Name" style="flex:1 1 120px; min-width:120px;">
+                      <option value="">Kieli 3</option>
+                      <option value="suomi">Suomi</option>
+                      <option value="englanti">Englanti</option>
+                      <option value="ruotsi">Ruotsi</option>
+                      <option value="saksa">Saksa</option>
+                      <option value="muu">Muu</option>
+                    </select>
+                    <select id="profileLang3Level" style="flex:1 1 140px; min-width:140px;">
+                      <option value="">Taso</option>
+                      <option value="äidinkieli">Äidinkieli</option>
+                      <option value="sujuva">Sujuva</option>
+                      <option value="hyvä">Hyvä</option>
+                      <option value="perusteet">Perusteet</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">Unelma – mikä sinusta tulee isona?</div>
+                <textarea id="profileDream" placeholder="Voit kertoa vapaasti, millaisesta työstä tai ammatista haaveilet. Ei pakollinen."></textarea>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">Parhaat ominaisuutesi</div>
+                <textarea id="profileStrengths" placeholder="Esim. sosiaalisuus, ahkeruus, sosiaalinen media, kuvaus, IT-taidot, tekoäly, koodaus, musiikki, matematiikka, kirjoittaminen..."></textarea>
+              </div>
+
               <div class="actions-row">
                 <button class="btn btn-ghost btn-sm" id="clearProfileBtn">Tyhjennä</button>
                 <button class="btn btn-primary btn-sm" id="saveProfileBtn">Tallenna profiili</button>
@@ -1024,8 +1229,8 @@
             </div>
           </div>
           <div class="helper-text" style="margin-bottom:8px;">
-            Tämä on esimerkkilista. Oikeassa alustassa työpaikat tulisivat yritysten ja kuntien ilmoituksista,
-            ja suodatukset huomioisivat tarkasti lainsäädännön nuorten työllistämisestä.
+            Tämä on esimerkkilista. Oikeassa alustassa työpaikat tulisivat yritysten, kuntien ja
+            oppilaitosten ilmoituksista, ja suodatukset huomioisivat tarkasti lainsäädännön nuorten työllistämisestä.
           </div>
           <div id="jobsContainer" class="job-list"></div>
         </div>
@@ -1056,31 +1261,172 @@
         </div>
       </div>
     </section>
+
+    <!-- Yrittäjäsivu / Tietoa yrityksille -->
+    <section id="business-page">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">WORKY yrittäjille ja organisaatioille</div>
+            <div class="panel-subtitle">
+              Animoitu polku työpaikkailmoituksesta ensimmäiseen nuoreen tekijään – kuin nuorten LinkedIn, mutta nuoria varten suunniteltuna.
+            </div>
+          </div>
+          <div class="panel-header-right">
+            <button class="btn btn-ghost btn-sm" id="backToLandingBtn">← Takaisin etusivulle</button>
+          </div>
+        </div>
+
+        <h3 style="font-size:14px; margin:0 0 6px;">Näin WORKY toimii yrittäjälle</h3>
+        <div class="tagline">
+          Ajatuksena on, että voit liittyä mukaan lähes “vasemmalla kädellä” – alusta ja tekoäly auttavat käytännön työssä.
+        </div>
+
+        <div class="steps-timeline">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-title">Liity mukaan, kun etsit tulevaisuutta yritykseesi</div>
+            <div class="step-text">
+              Yritys rekisteröityy WORKYyn, kun tarve on löytää nuoria tekijöitä kesä-, osa-aika- tai pidempiaikaisiin tehtäviin.
+              Alusta yhdistää sinut juuri niihin nuoriin, jotka sopivat yrityksesi tulevaisuuden suunnitelmiin.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-title">Liittyminen onnistuu lähes “vasemmalla kädellä”</div>
+            <div class="step-text">
+              Perustietojen täyttöön saat tukea tekoälyltä. Lomakkeet on suunniteltu mahdollisimman kevyiksi, jotta liittyminen ei
+              vie turhaa aikaa – mutta silti kaikki oleellinen työnantajatieto tulee talteen.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-title">Saat tunnukset ja pääset etsimään tekijöitä</div>
+            <div class="step-text">
+              Kun perustiedot on täytetty, saat tunnukset WORKYyn. Sen jälkeen voit tarkastella nuorten profiileja, suodattaa
+              osaamisen, iän ja sijainnin mukaan sekä luoda ensimmäisen ilmoituksen.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-title">Ilmoitus tekoälyn tuella – ja näkyvyys nuorten “linkkarissa”</div>
+            <div class="step-text">
+              Kun teet työpaikkailmoitusta, näet jo ennen julkaisua, kuinka paljon tarpeisiisi sopivia nuoria alustalla on.
+              Voit kirjoittaa ilmoituksen itse tai pyytää bottia tekemään houkuttelevan, hauskahkon tekstin, joka herättää nuorten huomion.
+              Nuoret voivat tähdittää ilmoituksia, jolloin ne nousevat paremmin kavereidenkin nähtäville – aivan kuin nuorten LinkedInissä.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">5</div>
+            <div class="step-title">Selkeä hinnoittelu ilman lisäkuluja</div>
+            <div class="step-text">
+              Yritys maksaa yhdestä ilmoituksesta esimerkiksi 199 €. Mikäli haluat ilmoituksen nousevan korkealle muiden joukossa,
+              voit maksaa lisänä näkyvyyskorotuksen, esimerkiksi 49 €. Yritykselle ei tule muita kuluja alustan käytöstä.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">6</div>
+            <div class="step-title">Nuoret hakevat – saat tukea rekryprosessiin</div>
+            <div class="step-text">
+              Nuoret hakevat työpaikkaasi WORKYssa. Alusta tarjoaa valmiita kysymyksiä, vastauspohjia ja pieniä muistilistoja, jotka
+              helpottavat rekrytointia – erityisesti silloin, kun nuori on ensimmäisiä työntekijöitä yrityksessäsi.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">7</div>
+            <div class="step-title">Sopimukset valmiina alustalla</div>
+            <div class="step-text">
+              Kun löydät sopivan tekijän, alustalta löytyy valmiita sopimuspohjia ja käytännön ohjeita nuoren työllistämiseen.
+              Allekirjoituksen jälkeen sopimus tallentuu sekä yritykselle että nuorelle – nuori näkee sen omassa dokumenttipankissaan.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">8</div>
+            <div class="step-title">Työn päättyessä nuori saa todistuksen automaattisesti</div>
+            <div class="step-text">
+              Kun työ on tehty, nuori saa alustalle työtodistuksen, joka jää talteen tulevaa varten.
+              Yritykselle tämä on kevyttä ja nuorelle arvokas askel kohti seuraavaa työpaikkaa.
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:14px; margin:0 0 6px;">Kunnat ja oppilaitokset</h3>
+        <p class="tagline">
+          Alustaan voivat liittyä myös kunnat ja oppilaitokset – yhdessä voidaan rakentaa nuorille selkeä polku työelämään.
+        </p>
+        <ul style="font-size:13px; color:var(--text-muted); padding-left:18px; margin-top:4px;">
+          <li>
+            <strong>Kunnat:</strong> voivat hyödyntää alustaa esimerkiksi nuorisopalveluissa, kesätyöohjelmissa ja yritysyhteistyön
+            tukena. Yhteinen näkymä siitä, mihin nuoret työllistyvät.
+          </li>
+          <li>
+            <strong>Ammattikoulut, ammattikorkeakoulut ja yliopistot:</strong> voivat liittyä organisaatioina alustalle vuosittaisilla
+            sopimuksilla. Oppilaitokset voivat:
+            <ul style="margin-top:4px; padding-left:18px;">
+              <li>ohjata tuutoreita ja opiskelijoita yrityskontakteihin WORKYn kautta</li>
+              <li>välittää oppisopimus-, harjoittelu-, opinnäytetyö- ja diplomityömahdollisuuksia suoraan alustalle</li>
+              <li>tukea opiskelijoita ensimmäisten työsuhteiden hoitamisessa turvallisesti.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3 style="font-size:14px; margin:10px 0 6px;">Nuorten edut ja alennuskoodit</h3>
+        <p class="tagline">
+          Yrityksillä on mahdollisuus tuoda alustalle myös etuja, joita tarjotaan vain nuorille ja opiskelijoille.
+        </p>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+          Eri yritykset voivat hakea mukaan etusivun “nuorten edut” -osioon. Tätä varten luodaan erillinen hakemus, joka
+          käsitellään ja jonka pohjalta sovitaan yhteistyö. Etu voi olla esimerkiksi alennuskoodi, tapahtumakutsu tai
+          muu kampanja, joka näkyy vain nuorille ja opiskelijoille.  
+          Myöhemmin WORKYstä rakennetaan <strong>mobiili-sovellus</strong>, jolloin etujen käyttäminen on nuorille
+          ja organisaatioille vielä helpompaa.
+        </p>
+      </div>
+    </section>
   </div>
 
   <script>
-    // -------- Perusnavigaatio: nuoren näkymä esiin --------
-    const youthPortal = document.getElementById("youth-portal");
+    // -------- Perusnavigaatio: etusivu / yrittäjäsivu / nuorten näkymä --------
     const landing = document.getElementById("landing");
+    const youthPortal = document.getElementById("youth-portal");
+    const businessPage = document.getElementById("business-page");
+
+    function showHome() {
+      landing.style.display = "block";
+      businessPage.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openBusinessPage() {
+      landing.style.display = "none";
+      businessPage.style.display = "block";
+      youthPortal.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     function openYouthPortal() {
+      landing.style.display = "block";
+      businessPage.style.display = "none";
       youthPortal.style.display = "block";
       youthPortal.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    document.getElementById("homeBtn").addEventListener("click", showHome);
+    document.getElementById("businessBtn").addEventListener("click", openBusinessPage);
+    document.getElementById("businessBtnHero").addEventListener("click", openBusinessPage);
     document.getElementById("openYouthPortalBtn").addEventListener("click", openYouthPortal);
     document.getElementById("openYouthPortalTopBtn").addEventListener("click", openYouthPortal);
     document.getElementById("openYouthPortalLink").addEventListener("click", openYouthPortal);
+    document.getElementById("backToLandingBtn").addEventListener("click", showHome);
 
-    // Rullaus yritysesitteeseen
-    const aboutSection = document.getElementById("about");
-    function scrollAbout() {
-      aboutSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    document.getElementById("scrollAboutBtn").addEventListener("click", scrollAbout);
-    document.getElementById("scrollAboutBtn2").addEventListener("click", scrollAbout);
-
-    // -------- Välilehdet --------
+    // -------- Välilehdet nuorten näkymässä --------
     const tabButtons = document.querySelectorAll(".tab-btn");
     const tabContents = {
       profile: document.getElementById("tab-profile"),
@@ -1092,10 +1438,8 @@
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const tab = btn.getAttribute("data-tab");
-        // nappien tila
         tabButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        // sisällöt
         Object.keys(tabContents).forEach((key) => {
           tabContents[key].classList.toggle("active", key === tab);
         });
@@ -1107,9 +1451,21 @@
       name: document.getElementById("profileName"),
       age: document.getElementById("profileAge"),
       location: document.getElementById("profileLocation"),
+      field: document.getElementById("profileField"),
       interests: document.getElementById("profileInterests"),
       summary: document.getElementById("profileSummary"),
       skills: document.getElementById("profileSkills"),
+      license: document.getElementById("profileLicense"),
+      vehicle: document.getElementById("profileVehicle"),
+      safetyCards: document.getElementById("profileSafetyCards"),
+      lang1Name: document.getElementById("profileLang1Name"),
+      lang1Level: document.getElementById("profileLang1Level"),
+      lang2Name: document.getElementById("profileLang2Name"),
+      lang2Level: document.getElementById("profileLang2Level"),
+      lang3Name: document.getElementById("profileLang3Name"),
+      lang3Level: document.getElementById("profileLang3Level"),
+      dream: document.getElementById("profileDream"),
+      strengths: document.getElementById("profileStrengths"),
     };
 
     function loadProfile() {
