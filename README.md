@@ -2,12 +2,14 @@
 
 Tämä repo sisältää yhden staattisen HTML-sivun (`index.html`). Alla on ohjeet, joiden avulla saat sivun nopeasti nettiin ja pidät muokkausoikeudet rajattuina.
 
-## Vaihtoehto 1: Julkaisu GitHub Pagesilla
-GitHub Pages sopii, jos sivun saa olla julkinen.
+## Vaihtoehto 1: Julkaisu GitHub Pagesilla (automaattinen)
+GitHub Pages sopii, jos sivun saa olla julkinen. Repo sisältää valmiin GitHub Actions -workflowin (`.github/workflows/pages.yml`), joka julkaisee sivun automaattisesti.
 
-1. Luo GitHub-repo tästä projektista (suositus: **private**-repo + päähaaran branch protection, jotta muut eivät voi pushata).
-2. Vie koodi GitHubiin ja ota käyttöön Pages asetuksella **Deploy from a branch** → `main` → `/`.
-3. URL muodostuu muotoon `https://<käyttäjä>.github.io/<repo>`.
+1. Luo GitHub-repo tästä projektista (suositus: **private**-repo + branch protection, jotta muut eivät voi pushata).
+2. Pushaa koodi GitHubiin. Varmista repoasetuksissa **Settings → Pages → Build and deployment**: **Source = GitHub Actions**.
+3. Ensimmäisen pushin jälkeen workflow ajaa ja julkaisee sivun. URL muodostuu muotoon `https://<käyttäjä>.github.io/<repo>`.
+
+> Huom: en voi julkaista sivua puolestasi, koska GitHub-tiliäsi ja oikeuksia ei voi käyttää täältä. Ohjeiden noudattaminen vie sivun verkkoon parilla klikkauksella.
 
 ## Vaihtoehto 2: Netlify + salasanasuojaus (Basic Auth)
 Netlifyllä saat sivun julki nopeasti ja voit suojata sen salasanalla.
