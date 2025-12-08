@@ -43,3 +43,24 @@ python -m http.server 8000
 ```
 
 Sivun pitäisi näkyä osoitteessa `http://localhost:8000`.
+
+## Näin viet koodin GitHubiin vaiheittain
+Jos et ole vielä puskenut tätä repo‑kansiota GitHubiin, toimi näin (paikallinen git on jo valmis, koska repo on tässä muodossa):
+
+1. Luo GitHubissa **uusi privaatti repo** (esim. `worky-demo`). Älä lisää README:tä tai lisenssiä luontivaiheessa (ne ovat jo täällä).
+2. Lisää GitHub-osoite origin-remoteen:
+   ```sh
+   git remote add origin https://github.com/<käyttäjänimi>/<repo>.git
+   ```
+3. Varmista, että olet päähaarassa (tässä repoissa haaran nimi on `work`). Jos haluat käyttää `main`-nimeä, aja:
+   ```sh
+   git branch -M main
+   ```
+   Muussa tapauksessa pidä nykyinen nimi ja käytä sitä push-komennossa.
+4. Pushaa koodi GitHubiin (korvaa haaran nimi tarvittaessa `main`:illa):
+   ```sh
+   git push -u origin work
+   ```
+5. Avaa GitHubissa repoasetukset ja laita Pages päälle (Settings → Pages → Build and deployment → Source = GitHub Actions). Workflow `.github/workflows/pages.yml` julkaisee sivun automaattisesti jokaisesta pushista.
+
+Näiden vaiheiden jälkeen kaikki uudet commitit ja pushit julkaistuvat GitHub Pagesiin automaattisesti. Jos haluat rajata muokkausoikeuksia, pidä repo privaattina ja käytä branch protection -sääntöjä.
