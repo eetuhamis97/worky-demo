@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WORKY – Tietosuoja ja kirjautuminen</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #22c55e;
+      --bg: #0f172a;
+      --card: #0b1120;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: radial-gradient(circle at 12% 20%, #1e293b 0, #020617 50%); color: var(--text); min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    header, main { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(#22c55e, #22d3ee, #2563eb, #22c55e); display: grid; place-items: center; color: #0b1120; font-weight: 800; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35); }
+    .pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 12px; border: 1px solid rgba(148, 163, 184, 0.4); color: var(--muted); font-size: 12px; background: rgba(15, 23, 42, 0.7); }
+    .card { background: rgba(11, 17, 32, 0.95); border: 1px solid rgba(31, 41, 55, 0.7); border-radius: var(--radius); padding: 16px; box-shadow: 0 18px 45px rgba(15, 23, 42, 0.5); margin-bottom: 16px; }
+    .card h3 { margin: 0 0 8px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.5; }
+    .btn { border-radius: 999px; padding: 10px 16px; border: 1px solid rgba(148, 163, 184, 0.4); background: transparent; color: var(--text); cursor: pointer; font-size: 14px; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #1d4ed8); border-color: transparent; box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div>
+        <strong>WORKY</strong><br />
+        <span style="color: var(--muted); font-size: 12px;">Tietosuoja &amp; kirjautuminen</span>
+      </div>
+    </div>
+    <a class="pill" href="index.html">← Takaisin etusivulle</a>
+  </header>
+
+  <main>
+    <div class="pill" style="margin-bottom: 12px;">Tieto ja turvallisuus</div>
+    <h1 style="margin:0 0 8px;">Tietosuoja ja kirjautuminen</h1>
+    <p style="margin:0 0 14px; color: var(--muted); max-width: 760px;">
+      Tämä on demo. Todellisessa palvelussa data tallennetaan suojatulle palvelimelle, salattuna ja roolipohjaisilla oikeuksilla. Alla on
+      luonnos siitä, miten oikea toteutus tehtäisiin.
+    </p>
+
+    <div class="card">
+      <h3>Roolit ja kirjautuminen</h3>
+      <div class="grid">
+        <div>
+          <p><strong>Ylläpitäjä</strong> – hallinnoi asetuksia, valvoo tietoturvaa, hyväksyy kumppanit.</p>
+          <ul>
+            <li>2FA ja vahva salasana</li>
+            <li>Vain hyväksytyt IP-osoitteet hallintoon (esim. VPN)</li>
+            <li>Lokit kaikista muutoksista</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Asiakaspalvelija / moderaattori</strong> – tarkistaa ilmoitukset ja sopimukset, ei muokkaa asetuksia.</p>
+          <ul>
+            <li>Näkee yritys- ja nuoriprofiilit hyväksyntää varten</li>
+            <li>Ei pääsyä järjestelmän asetuksiin</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Organisaatio</strong> – luo ja hallitsee ilmoituksia.</p>
+          <ul>
+            <li>Kirjautuminen sähköpostilla tai vahvistetulla tunnistautumisella</li>
+            <li>Ilmoitusten sisäinen tarkastus ennen julkaisua</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Nuori/opiskelija</strong> – luo profiilin, hakee ja vastaanottaa tarjouksia.</p>
+          <ul>
+            <li>Ei voi julkaista ilmoituksia</li>
+            <li>Profiilin jako vain linkillä tai työnantajakutsulla</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tietosuoja ja tietoturva</h3>
+      <ul>
+        <li>Tiedot tallennetaan salattuina (levy + siirto), salasanat hashataan.</li>
+        <li>Sopimukset ja todistukset säilytetään erillisessä suojatussa säilössä.</li>
+        <li>Minimiperiaate: nuoren tiedot näkyvät vain valituille työnantajille.</li>
+        <li>Selkeä tietosuojaseloste ja oikeus pyytää tiedot / poisto.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Kirjautumisesimerkki (konseptitaso)</h3>
+      <p class="subtle">Esimerkki näkymästä, jonka voisi upottaa palveluun.</p>
+      <div style="display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+        <div style="border:1px dashed rgba(148,163,184,0.4); border-radius:12px; padding:12px;">
+          <strong>Nuori</strong>
+          <p style="color: var(--muted);">Sisään sähköpostilla tai koulun kertakirjautumisella. Näkee oman profiilin ja hyväksytyt ilmoitukset.</p>
+        </div>
+        <div style="border:1px dashed rgba(148,163,184,0.4); border-radius:12px; padding:12px;">
+          <strong>Organisaatio</strong>
+          <p style="color: var(--muted);">Kirjautuu vahvistetulla domain-sähköpostilla. Voi luoda ilmoituksia ja nähdä nuoren vastaukset.</p>
+        </div>
+        <div style="border:1px dashed rgba(148,163,184,0.4); border-radius:12px; padding:12px;">
+          <strong>Ylläpito</strong>
+          <p style="color: var(--muted);">Kaksivaiheinen tunnistautuminen, lokit ja käyttöoikeuksien hallinta.</p>
+        </div>
+      </div>
+      <div style="margin-top:10px;" class="pill">Huom! Demo ei kerää dataa – lomakkeet ovat vain mallia.</div>
+    </div>
+
+    <div class="card">
+      <h3>Kytke sivu julkaisuun</h3>
+      <p class="subtle">Lisää tämä sivu GitHubiin ja anna GitHub Pagesin tai Netlifyn julkaista uudet commitit automaattisesti. Pidä repo privaattina ja käytä branch protectionia.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+        <a class="btn btn-primary" href="README.md">Lue julkaisuohje</a>
+        <a class="btn" href="nuorten-edut.html">Nuorten edut</a>
+        <a class="btn" href="yritys.html">Yrityksille</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

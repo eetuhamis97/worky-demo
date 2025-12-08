@@ -1,6 +1,12 @@
 # WORKY – Nuorten rekryalusta (demo)
 
-Tämä repo sisältää yhden staattisen HTML-sivun (`index.html`). Alla on ohjeet, joiden avulla saat sivun nopeasti nettiin ja pidät muokkausoikeudet rajattuina.
+Tämä repo sisältää staattisia HTML-sivuja (`index.html` + erilliset sivut nuorten eduista, yritystiedoista ja tietosuojasta). Alla on ohjeet, joiden avulla saat sivut nopeasti nettiin ja pidät muokkausoikeudet rajattuina.
+
+Saat käyttöön myös uudet sivut:
+- `nuorten-edut.html` (nuorten hyödyt ja esimerkit)
+- `yritys.html` (yrityksen info, yhteydenotto- ja näytehakemus)
+- `tietosuoja-kirjautuminen.html` (roolit, tietosuoja ja kirjautumislinjaukset)
+- `tarinat.html` (inspiroiva tarina ja motivaatio-osio)
 
 ## Vaihtoehto 1: Julkaisu GitHub Pagesilla (automaattinen)
 GitHub Pages sopii, jos sivun saa olla julkinen. Repo sisältää valmiin GitHub Actions -workflowin (`.github/workflows/pages.yml`), joka julkaisee sivun automaattisesti.

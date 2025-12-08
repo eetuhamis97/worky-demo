@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WORKY – Yrityksille</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #22c55e;
+      --bg: #0f172a;
+      --card: #0b1120;
+      --muted: #9ca3af;
+      --text: #e5e7eb;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: linear-gradient(160deg, #0f172a, #0b1120); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+    header, main { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(#22c55e, #22d3ee, #2563eb, #22c55e); display: grid; place-items: center; color: #0b1120; font-weight: 800; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35); }
+    .pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 12px; border: 1px solid rgba(148, 163, 184, 0.4); color: var(--muted); font-size: 12px; background: rgba(15, 23, 42, 0.6); }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: rgba(11, 17, 32, 0.95); border: 1px solid rgba(31, 41, 55, 0.7); border-radius: var(--radius); padding: 16px; box-shadow: 0 18px 45px rgba(15, 23, 42, 0.5); }
+    .card h3 { margin: 0 0 8px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 10px; border: 1px solid rgba(148, 163, 184, 0.4); color: var(--muted); font-size: 12px; background: rgba(15, 23, 42, 0.6); }
+    .btn { border-radius: 999px; padding: 10px 16px; border: 1px solid rgba(148, 163, 184, 0.4); background: transparent; color: var(--text); cursor: pointer; font-size: 14px; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #1d4ed8); border-color: transparent; box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4); }
+    form { display: grid; gap: 10px; }
+    label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--muted); }
+    input, textarea { width: 100%; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.35); padding: 10px; background: rgba(15, 23, 42, 0.7); color: var(--text); }
+    textarea { min-height: 120px; resize: vertical; }
+    .banner { border-radius: 20px; padding: 18px; background: linear-gradient(120deg, rgba(34,197,94,0.08), rgba(37,99,235,0.14)); border: 1px solid rgba(59, 130, 246, 0.3); display: grid; gap: 10px; }
+    .subtle { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div>
+        <strong>WORKY</strong><br />
+        <span style="color: var(--muted); font-size: 12px;">Yrityksille</span>
+      </div>
+    </div>
+    <a class="pill" href="index.html">← Takaisin etusivulle</a>
+  </header>
+
+  <main>
+    <div class="pill" style="margin-bottom: 12px;">Yrityksen tiedot</div>
+    <h1 style="margin:0 0 8px;">WORKY yrityksille</h1>
+    <p class="subtle" style="margin:0 0 16px; max-width: 760px;">
+      Yksi kanava löytää nuoret tekijät, hoitaa sopimusasiat oikein ja tuoda näkyville vastuulliset työnantajat.
+      Tavoite on tehdä ilmoituksen julkaiseminen ja sopimusten hallinta niin helpoksi, että aikaa säästyy perehdytykseen.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Kuka olemme?</h3>
+        <p>WORKY on kotimainen nuorten työllistymiseen keskittyvä palvelu. Rakennamme yhteisen alustan kunnille, yrityksille ja oppilaitoksille.</p>
+        <div class="badge" style="margin-top:10px;">✔ Turvallinen polku nuorille</div>
+        <div class="badge" style="margin-top:8px;">✔ Sopimus- ja todistusarkisto</div>
+      </div>
+      <div class="card">
+        <h3>Mitä tarjoamme yrityksille?</h3>
+        <ul style="margin:0; padding-left:18px; color: var(--muted); display:grid; gap:6px;">
+          <li>Ilmoituslomake, joka huomioi nuorten työllistämisen ikä- ja tuntirajat.</li>
+          <li>Helppo tapa kutsua kollegoita tarkistamaan ilmoitus ennen julkaisua.</li>
+          <li>Mahdollisuus käyttää valmista perehdytyspohjaa ja allekirjoittaa digitaalisesti.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Yhteystiedot</h3>
+        <p>Voit olla meihin yhteydessä sähköpostitse tai jättää viestin lomakkeella.</p>
+        <p style="margin-top:8px;">
+          <strong>Sähköposti:</strong> yritys@worky.fi<br />
+          <strong>Puhelin:</strong> 020 123 4567<br />
+          <strong>Toimisto:</strong> Esimerkkikatu 10, 00100 Helsinki
+        </p>
+      </div>
+    </div>
+
+    <div class="banner" style="margin-top:18px;">
+      <div>
+        <div class="badge">Uusi</div>
+        <h2 style="margin:6px 0;">Näytehakemus &amp; “panneri” yrityksen sivulle</h2>
+        <p class="subtle" style="margin:0 0 10px;">Upota tämä malliboksi omille sivuillesi tai käytä sisäisesti, kun haluat kerätä hakemukset yhteen paikkaan.</p>
+      </div>
+      <div class="card" style="margin:0;">
+        <form>
+          <label for="role">Rooli</label>
+          <input id="role" type="text" placeholder="Esim. Asiakaspalvelija kesäksi" />
+          <label for="pitch">Lyhyt kuvaus</label>
+          <textarea id="pitch" placeholder="Mitä tehtävä sisältää ja mitä oppeja tarjoaa nuorelle?"></textarea>
+          <label for="contact">Yhteyshenkilö</label>
+          <input id="contact" type="text" placeholder="Nimi, sähköposti" />
+          <button type="button" class="btn btn-primary">Lähetä esimerkkihakemus</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h3 style="margin:0 0 6px;">Ota yhteyttä</h3>
+      <p class="subtle" style="margin:0 0 12px;">Täytä lomake, niin palaamme sinulle arkipäivän aikana. Lomake on esimerkkitasoinen eikä lähetä tietoja oikeasti.</p>
+      <form>
+        <div>
+          <label for="org">Yritys tai organisaatio</label>
+          <input id="org" type="text" placeholder="Yrityksen nimi" />
+        </div>
+        <div>
+          <label for="email">Sähköposti</label>
+          <input id="email" type="email" placeholder="teija@yritys.fi" />
+        </div>
+        <div>
+          <label for="message">Viesti</label>
+          <textarea id="message" placeholder="Kerro mitä tarvitset: ilmoitusten julkaisu, sopimuspohjat, koulutus..."></textarea>
+        </div>
+        <button type="button" class="btn btn-primary">Lähetä viesti</button>
+      </form>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h3 style="margin:0 0 6px;">Pikaohje: ilmoituksen jättäminen</h3>
+      <ol style="margin:0; padding-left:18px; color: var(--muted); display:grid; gap:6px;">
+        <li>Kirjaudu admin- tai asiakaspalvelijan tunnuksilla, luo yritysprofiili.</li>
+        <li>Täytä ilmoituslomake ja lisää tarvittavat ikärajat sekä vastuuhenkilö.</li>
+        <li>Hyväksytä ilmoitus sisäisesti (asiakaspalvelijan näkymä) ja julkaise WORKYn listaukseen.</li>
+      </ol>
+    </div>
+  </main>
+</body>
+</html>
